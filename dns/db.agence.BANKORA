@@ -1,0 +1,22 @@
+; /etc/bind/db.agence.BANKORA
+; Zone directe — Agence BANKORA
+; Université de Bourgogne — SR2 2025/2026
+
+$TTL    604800
+@       IN      SOA     serveur12.agence.BANKORA. root.agence.BANKORA. (
+                              1         ; Serial
+                         604800         ; Refresh
+                          86400         ; Retry
+                        2419200         ; Expire
+                         604800 )       ; Negative Cache TTL
+
+; Serveur de noms
+@       IN      NS      serveur12.agence.BANKORA.
+
+; Enregistrements A — Serveur et clients
+serveur12   IN  A   10.3.12.10
+client      IN  A   10.3.12.21
+
+; Alias Apache — VirtualHosts
+www         IN  A   10.3.12.10
+informatique IN A   10.3.12.10

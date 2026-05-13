@@ -1,0 +1,30 @@
+// /etc/bind/named.conf.options
+// Options globales BIND9 — Agence BANKORA
+// Université de Bourgogne — SR2 2025/2026
+
+options {
+    directory "/var/cache/bind";
+
+    // Forwarder vers le serveur DNS du réseau IEM
+    // (remplacer par l'IP du DNS fourni dans votre environnement)
+    forwarders {
+        172.31.21.35;
+    };
+
+    // Autoriser les requêtes récursives
+    recursion yes;
+
+    // Désactivé car le réseau de TP n'a pas de chaîne DNSSEC déployée
+    // Laisser activé provoquerait des échecs de résolution externe
+    dnssec-validation no;
+
+    // Évite les conflits avec les zones RFC 1918 gérées automatiquement par BIND
+    empty-zones-enable no;
+
+    // Écouter sur toutes les interfaces
+    listen-on { any; };
+    listen-on-v6 { any; };
+
+    // Autoriser les requêtes depuis tous les réseaux
+    allow-query { any; };
+};

@@ -1,0 +1,18 @@
+; /etc/bind/db.10.3.12.0
+; Zone inverse — Réseau privé 10.3.12.0/24
+; Université de Bourgogne — SR2 2025/2026
+
+$TTL    604800
+@       IN      SOA     serveur12.agence.BANKORA. root.agence.BANKORA. (
+                              1         ; Serial
+                         604800         ; Refresh
+                          86400         ; Retry
+                        2419200         ; Expire
+                         604800 )       ; Negative Cache TTL
+
+; Serveur de noms
+@       IN      NS      serveur12.agence.BANKORA.
+
+; Enregistrements PTR — Résolution inverse (IP -> Nom)
+10      IN      PTR     serveur12.agence.BANKORA.
+21      IN      PTR     client.agence.BANKORA.

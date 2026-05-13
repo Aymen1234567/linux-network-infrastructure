@@ -1,0 +1,17 @@
+# Fichiers sensibles — ne jamais committer
+*.key
+*.pem
+id_rsa*
+id_ed25519*
+*.ldif
+*_backup.sql
+*.log
+
+# Fichiers systèmes
+.DS_Store
+Thumbs.db
+
+# Fichiers temporaires
+*.tmp
+*.swp
+*~

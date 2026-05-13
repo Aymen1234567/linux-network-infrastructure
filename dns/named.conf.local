@@ -1,0 +1,65 @@
+// /etc/bind/named.conf.local
+// Déclaration des zones DNS — Agence BANKORA
+// Université de Bourgogne — SR2 2025/2026
+
+// ============================================================
+// Zone principale — maître pour agence.BANKORA
+// ============================================================
+zone "agence.BANKORA" {
+    type master;
+    file "/etc/bind/db.agence.BANKORA";
+};
+
+// Zone maître BANKORA (domaine court)
+zone "BANKORA" {
+    type master;
+    file "/etc/bind/db.BANKORA";
+};
+
+// ============================================================
+// Zone inverse — réseau privé 10.3.12.0/24
+// ============================================================
+zone "12.3.10.in-addr.arpa" {
+    type master;
+    file "/etc/bind/db.10.3.12.0";
+};
+
+// ============================================================
+// Zones forward — Serveur de référence (agence ep2i)
+// ============================================================
+zone "agence.ep2i" {
+    type forward;
+    forwarders { 192.168.0.21; };
+};
+
+zone "21.5.10.in-addr.arpa" {
+    type forward;
+    forwarders { 192.168.0.21; };
+};
+
+// ============================================================
+// Zones forward — Autres agences du groupe de TP
+// ============================================================
+zone "agence.grp11" {
+    type forward;
+    forward only;
+    forwarders { 192.168.0.11; };
+};
+
+zone "11.3.10.in-addr.arpa" {
+    type forward;
+    forward only;
+    forwarders { 192.168.0.11; };
+};
+
+zone "agence.grp13" {
+    type forward;
+    forward only;
+    forwarders { 192.168.0.13; };
+};
+
+zone "13.3.10.in-addr.arpa" {
+    type forward;
+    forward only;
+    forwarders { 192.168.0.13; };
+};
