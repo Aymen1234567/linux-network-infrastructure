@@ -40,9 +40,9 @@ iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
 # ============================================================
 # 5. Réseau IEM — Administration et accès Internet du labo
 # ============================================================
-iptables -A INPUT -p tcp -s 172.31.20.0/24 --dport 22  -j ACCEPT  # SSH
-iptables -A INPUT -p tcp -s 172.31.20.0/24 --dport 80  -j ACCEPT  # HTTP
-iptables -A INPUT -p tcp -s 172.31.20.0/24 --dport 443 -j ACCEPT  # HTTPS
+iptables -A INPUT -p tcp -s X.X.20.0/24 --dport 22  -j ACCEPT  # SSH
+iptables -A INPUT -p tcp -s X.X.20.0/24 --dport 80  -j ACCEPT  # HTTP
+iptables -A INPUT -p tcp -s X.X.20.0/24 --dport 443 -j ACCEPT  # HTTPS
 
 # ============================================================
 # 6. Réseau d'interconnexion — Communication inter-agences
@@ -79,9 +79,9 @@ iptables -A INPUT -p icmp -j ACCEPT
 # ============================================================
 # 9. FORWARD — Réseau privé vers serveur Samba (inter-agences)
 # ============================================================
-iptables -A FORWARD -s 10.3.11.0/24 -d 172.31.20.0/24 -p tcp --dport 445     -j ACCEPT  # SMB
-iptables -A FORWARD -s 10.3.11.0/24 -d 172.31.20.0/24 -p tcp --dport 139     -j ACCEPT  # NetBIOS session
-iptables -A FORWARD -s 10.3.11.0/24 -d 172.31.20.0/24 -p udp --dport 137:138 -j ACCEPT  # NetBIOS name
+iptables -A FORWARD -s 10.3.11.0/24 -d X.X.20.0/24 -p tcp --dport 445     -j ACCEPT  # SMB
+iptables -A FORWARD -s 10.3.11.0/24 -d X.X.20.0/24 -p tcp --dport 139     -j ACCEPT  # NetBIOS session
+iptables -A FORWARD -s 10.3.11.0/24 -d X.X.20.0/24 -p udp --dport 137:138 -j ACCEPT  # NetBIOS name
 
 # FORWARD — Réseau privé vers Internet
 iptables -A FORWARD -s 10.3.12.0/24 -p tcp --dport 80  -j ACCEPT

@@ -8,7 +8,7 @@ options {
     // Forwarder vers le serveur DNS du réseau IEM
     // (remplacer par l'IP du DNS fourni dans votre environnement)
     forwarders {
-        172.31.21.35;
+        X.X.21.35;
     };
 
     // Autoriser les requêtes récursives
